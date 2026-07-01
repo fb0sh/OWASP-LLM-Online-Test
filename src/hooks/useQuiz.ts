@@ -55,15 +55,26 @@ function reducer(state: QuizState, action: QuizAction): QuizState {
     case "SUBMIT": {
       const [s, q] = action.key.split("-").map(Number);
       const question = SECTIONS[s].questions[q];
-      const selected = state.answers[action.key];
+      let selected = state.answers[action.key];
+
+      // For rank questions with no stored answer, use default order
+      if (!selected && question.type === "rank") {
+        selected = question.items!.map((i) => i.label || i.text);
+      }
+
       if (!selected || (Array.isArray(selected) && selected.length === 0) || state.feedbacks[action.key]) {
         return state;
       }
       const { status, earned } = checkAnswer(question, selected);
+
+      // Last question → complete assessment immediately
+      const isLast = s === SECTIONS.length - 1 && q === SECTIONS[s].questions.length - 1;
+
       return {
         ...state,
         feedbacks: { ...state.feedbacks, [action.key]: status },
         scores: { ...state.scores, [action.key]: earned },
+        completed: isLast ? true : state.completed,
       };
     }
     case "NEXT": {
