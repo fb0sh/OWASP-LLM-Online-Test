@@ -29,7 +29,6 @@ export function QuestionCard({
   onNext,
 }: QuestionCardProps) {
   const isCorrect = feedbackStatus === "correct";
-  const isPartial = feedbackStatus === "partial";
 
   return (
     <div className="question">
@@ -67,8 +66,6 @@ export function QuestionCard({
           keyPrefix={keyPrefix}
           selected={(selected as string[]) || []}
           hasFeedback={hasFeedback}
-          isCorrect={isCorrect}
-          isPartial={isPartial}
           onToggle={(v) => {
             const arr = [...((selected as string[]) || [])];
             const idx = arr.indexOf(v);
@@ -81,10 +78,8 @@ export function QuestionCard({
       {question.type === "rank" && (
         <Ranking
           question={question}
-          keyPrefix={keyPrefix}
           items={(selected as string[]) || question.items!.map((i) => i.label || i.text)}
           hasFeedback={hasFeedback}
-          isCorrect={isCorrect}
           onMoveUp={(idx) => {
             const arr = [...((selected as string[]) || question.items!.map((i) => i.label || i.text))];
             if (idx > 0) { [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]]; onSelect(arr); }

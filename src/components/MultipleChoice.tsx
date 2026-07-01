@@ -5,12 +5,10 @@ interface MultipleChoiceProps {
   keyPrefix: string;
   selected: string[];
   hasFeedback: boolean;
-  isCorrect: boolean;
-  isPartial: boolean;
   onToggle: (label: string) => void;
 }
 
-export function MultipleChoice({ question, keyPrefix, selected, hasFeedback, isCorrect, isPartial, onToggle }: MultipleChoiceProps) {
+export function MultipleChoice({ question, keyPrefix, selected, hasFeedback, onToggle }: MultipleChoiceProps) {
   return (
     <div className="options">
       {question.options!.map((opt, i) => {

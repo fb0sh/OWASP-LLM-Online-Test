@@ -1,5 +1,4 @@
 import { SECTIONS } from "../data/questions";
-import type { Section } from "../data/types";
 
 interface SectionScore {
   title: string;
@@ -16,14 +15,6 @@ interface TocProps {
 }
 
 export function Toc({ sectionScores, currentSectionIdx, completed, onJumpToSection }: TocProps) {
-  const allDone = SECTIONS.every((_, si) =>
-    _.questions.every((_, qi) => {
-      const key = `${si}-${qi}`;
-      // check if feedback exists globally
-      return completed || false;
-    })
-  );
-
   return (
     <nav className="toc">
       <h2>目录 · 章节得分</h2>

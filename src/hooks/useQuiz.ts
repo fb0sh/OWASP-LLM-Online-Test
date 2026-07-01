@@ -1,5 +1,5 @@
 import { useReducer } from "react";
-import { SECTIONS, TOTAL_MAX_RAW, toScaledScore, getLevel } from "../data/questions";
+import { SECTIONS, toScaledScore, getLevel } from "../data/questions";
 import type { QuizState, QuizAction, Section } from "../data/types";
 
 function qKey(s: number, q: number) {

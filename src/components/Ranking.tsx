@@ -2,15 +2,13 @@ import type { Question } from "../data/types";
 
 interface RankingProps {
   question: Question;
-  keyPrefix: string;
   items: string[];
   hasFeedback: boolean;
-  isCorrect: boolean;
   onMoveUp: (idx: number) => void;
   onMoveDown: (idx: number) => void;
 }
 
-export function Ranking({ question, keyPrefix, items, hasFeedback, isCorrect, onMoveUp, onMoveDown }: RankingProps) {
+export function Ranking({ question, items, hasFeedback, onMoveUp, onMoveDown }: RankingProps) {
   return (
     <div className="rank-list">
       {items.map((itemVal, idx) => {
