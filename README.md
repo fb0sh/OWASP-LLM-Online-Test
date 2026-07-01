@@ -2,6 +2,10 @@
 
 基于 OWASP LLM Top 10 的交互式安全测评 SPA。覆盖 7 个核心安全领域，共 21 道题目。
 
+# Preview
+
+<img width="1316" height="1768" alt="image" src="https://github.com/user-attachments/assets/3f6b60df-a77e-466c-adda-88883abae411" />
+
 🔗 **[在线体验](https://fb0sh.github.io/OWASP-LLM-Online-Test/)**
 
 ## 测评内容
