@@ -84,6 +84,15 @@ function reducer(state: QuizState, action: QuizAction): QuizState {
       }
       return state;
     }
+    case "JUMP_TO_QUESTION": {
+      if (!state.completed && action.sectionIdx >= 0 && action.sectionIdx < SECTIONS.length) {
+        const sec = SECTIONS[action.sectionIdx];
+        if (action.questionIdx >= 0 && action.questionIdx < sec.questions.length) {
+          return { ...state, sectionIdx: action.sectionIdx, questionIdx: action.questionIdx };
+        }
+      }
+      return state;
+    }
     case "RESTART": {
       return createInitialState();
     }
@@ -113,6 +122,23 @@ export function useQuiz() {
 
   const hasFeedback = !!state.feedbacks[key];
 
+  // Build global question map for the matrix
+  const globalQuestions: { globalId: number; sectionIdx: number; questionIdx: number }[] = [];
+  let gid = 1;
+  SECTIONS.forEach((sec, si) => {
+    sec.questions.forEach((_, qi) => {
+      globalQuestions.push({ globalId: gid++, sectionIdx: si, questionIdx: qi });
+    });
+  });
+
+  const currentGlobalId = (() => {
+    let id = 1;
+    for (let si = 0; si < state.sectionIdx; si++) {
+      id += SECTIONS[si].questions.length;
+    }
+    return id + state.questionIdx;
+  })();
+
   return {
     state,
     dispatch,
@@ -126,6 +152,8 @@ export function useQuiz() {
     level,
     sectionScores,
     hasFeedback,
+    globalQuestions,
+    currentGlobalId,
     qKey,
     SECTIONS,
   };

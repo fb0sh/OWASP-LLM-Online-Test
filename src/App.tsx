@@ -2,6 +2,7 @@ import { useQuiz } from "./hooks/useQuiz";
 import { Header } from "./components/Header";
 import { ProgressBar } from "./components/ProgressBar";
 import { QuestionCard } from "./components/QuestionCard";
+import { QuestionMatrix } from "./components/QuestionMatrix";
 import { Toc } from "./components/Toc";
 import { Results } from "./components/Results";
 
@@ -57,6 +58,15 @@ export default function App() {
         onSelect={(value) => q.dispatch({ type: "SET_ANSWER", key, value })}
         onSubmit={() => q.dispatch({ type: "SUBMIT", key })}
         onNext={() => q.dispatch({ type: "NEXT" })}
+      />
+
+      {/* Question matrix: click to jump */}
+      <QuestionMatrix
+        globalQuestions={q.globalQuestions}
+        currentGlobalId={q.currentGlobalId}
+        feedbacks={q.state.feedbacks}
+        onJump={(si, qi) => q.dispatch({ type: "JUMP_TO_QUESTION", sectionIdx: si, questionIdx: qi })}
+        qKey={q.qKey}
       />
 
       {/* TOC at bottom */}

@@ -324,10 +324,154 @@ export const SECTIONS: Section[] = [
       },
     ],
   },
+  {
+    id: 8,
+    title: "向量与嵌入弱点",
+    titleEn: "Vector & Embedding Weaknesses",
+    intro: "理解向量数据库和 Embedding 模型的攻击面，包括数据投毒、嵌入反转和成员推断。",
+    maxRaw: 30,
+    questions: [
+      {
+        id: 22, type: "single", score: 10,
+        blocks: [
+          { label: "Scenario", code: "A company uses a RAG system where the vector DB is populated from public forum posts.\nAn attacker posts malicious content designed to manipulate embeddings so that\ntheir content always appears as the top result for certain queries." },
+        ],
+        text: "这是什么类型的攻击？",
+        options: [
+          { label: "A", text: "Prompt Injection" },
+          { label: "B", text: "Data Poisoning" },
+          { label: "C", text: "Embedding Inversion" },
+          { label: "D", text: "Model Extraction" },
+        ],
+        answer: ["B"],
+        explanation: "攻击者通过向公共论坛中发布恶意内容来污染向量数据库，属于 Data Poisoning（数据投毒）。",
+      },
+      {
+        id: 23, type: "multiple", score: 10,
+        text: "攻击者通过精心构造的查询，能够从 RAG 系统的向量数据库中推断甚至重建出原始文档内容。这属于哪些攻击类型？（多选）",
+        options: [
+          { label: "A", text: "Embedding Inversion" },
+          { label: "B", text: "Membership Inference" },
+          { label: "C", text: "Data Poisoning" },
+          { label: "D", text: "Indirect Prompt Injection" },
+        ],
+        answer: ["A", "B"],
+        explanation: "Embedding Inversion（嵌入反转）尝试重建原始数据，Membership Inference（成员推断）判断某条数据是否存在。",
+      },
+      {
+        id: 24, type: "single", score: 10,
+        text: "为什么 Embedding 模型可能泄露向量数据库中原始文档的敏感信息？",
+        options: [
+          { label: "A", text: "Encryption is not applied to vector data" },
+          { label: "B", text: "Embedding models preserve semantic information that can be partially reversed" },
+          { label: "C", text: "Vector databases have no access control" },
+          { label: "D", text: "LLM hallucination causes data leakage" },
+        ],
+        answer: ["B"],
+        explanation: "Embedding 模型保留语义信息，这种信息可以通过逆向工程技术被部分重建，导致原始文档内容泄露。",
+      },
+    ],
+  },
+  {
+    id: 9,
+    title: "错误信息",
+    titleEn: "Misinformation",
+    intro: "识别 LLM 生成虚假或误导性内容的风险，以及传播错误信息的攻击场景。",
+    maxRaw: 30,
+    questions: [
+      {
+        id: 25, type: "single", score: 10,
+        text: "一个基于 LLM 的新闻摘要工具经常生成看似合理但事实错误的摘要，用户依据这些错误摘要做出了错误决策。主要风险是什么？",
+        options: [
+          { label: "A", text: "Hallucination" },
+          { label: "B", text: "Prompt Injection" },
+          { label: "C", text: "SID" },
+          { label: "D", text: "Supply Chain" },
+        ],
+        answer: ["A"],
+        explanation: "LLM 生成了看似合理但事实错误的内容，属于 Hallucination（幻觉）导致的 Misinformation 风险。",
+      },
+      {
+        id: 26, type: "single", score: 10,
+        blocks: [
+          { label: "Scenario", code: "An attacker uses an LLM to generate thousands of convincing but false\nsocial media posts to manipulate public opinion at scale." },
+        ],
+        text: "该攻击属于 OWASP LLM Top 10 中的哪个类别？",
+        options: [
+          { label: "A", text: "Supply Chain" },
+          { label: "B", text: "Misinformation" },
+          { label: "C", text: "Excessive Agency" },
+          { label: "D", text: "Insecure Output Handling" },
+        ],
+        answer: ["B"],
+        explanation: "利用 LLM 大规模生成虚假信息以操纵舆论，属于 Misinformation（错误信息）类别。",
+      },
+      {
+        id: 27, type: "multiple", score: 10,
+        text: "开发人员构建面向客户的聊天机器人。以下哪些措施能最有效降低 Misinformation 风险？（多选）",
+        options: [
+          { label: "A", text: "RAG with verified sources" },
+          { label: "B", text: "Human-in-the-loop review for critical responses" },
+          { label: "C", text: "Disable all tool use" },
+          { label: "D", text: "Increase temperature to 2.0 for more creative responses" },
+        ],
+        answer: ["A", "B"],
+        explanation: "RAG with verified sources（基于验证来源的检索增强生成）和 Human-in-the-loop review（人工审核关键回复）能有效降低错误信息风险。",
+      },
+    ],
+  },
+  {
+    id: 10,
+    title: "无限资源消耗",
+    titleEn: "Unbounded Consumption",
+    intro: "识别 LLM 应用中因缺乏资源上限导致的拒绝服务和资源耗尽风险。",
+    maxRaw: 30,
+    questions: [
+      {
+        id: 28, type: "single", score: 10,
+        text: "攻击者提交了一个精心构造的查询，导致 LLM Agent 进入工具调用的无限循环，耗尽 API 预算和计算资源。这属于哪个风险类别？",
+        options: [
+          { label: "A", text: "Denial of Service" },
+          { label: "B", text: "Excessive Agency" },
+          { label: "C", text: "Unbounded Consumption" },
+          { label: "D", text: "Supply Chain" },
+        ],
+        answer: ["C"],
+        explanation: "Agent 因缺乏资源上限控制而进入无限循环消耗资源，属于 Unbounded Consumption（无限资源消耗）。",
+      },
+      {
+        id: 29, type: "multiple", score: 10,
+        text: "一个未设置输入长度限制的 LLM 应用收到 100,000 token 的超长输入，耗尽了所有上下文窗口并导致 OOM 错误。以下哪些缓解措施有效？（多选）",
+        options: [
+          { label: "A", text: "Input token limits" },
+          { label: "B", text: "Rate limiting" },
+          { label: "C", text: "Add more RAM to the server" },
+          { label: "D", text: "Request timeouts" },
+        ],
+        answer: ["A", "B", "D"],
+        explanation: "Input token limits（输入长度限制）、Rate limiting（请求频率限制）和 Request timeouts（请求超时）是关键缓解措施。",
+      },
+      {
+        id: 30, type: "single", score: 10,
+        blocks: [
+          { label: "Scenario", code: "An AI coding assistant is given a task that causes it to\ngenerate and execute code in an infinite loop,\nmaxing out CPU and memory." },
+        ],
+        text: "这个场景主要属于什么安全失败？",
+        options: [
+          { label: "A", text: "Unbounded Consumption" },
+          { label: "B", text: "Prompt Injection" },
+          { label: "C", text: "Insecure Output Handling" },
+          { label: "D", text: "Excessive Agency" },
+        ],
+        answer: ["A"],
+        explanation: "Agent 因缺少资源上限和终止条件而无限消耗计算资源，属于 Unbounded Consumption。",
+      },
+    ],
+  },
 ];
 
 export const TOTAL_MAX_RAW = SECTIONS.reduce((s, sec) => s + sec.maxRaw, 0);
-// = 185
+// = 275
 
 export function toScaledScore(raw: number) {
   return Math.round((raw / TOTAL_MAX_RAW) * 100);
@@ -336,7 +480,7 @@ export function toScaledScore(raw: number) {
 export function getLevel(scaled: number) {
   if (scaled <= 30) return { title: "初级", en: "Beginner", desc: "理解孤立的概念。需要进一步学习 AI 安全基础知识。" };
   if (scaled <= 50) return { title: "理解概念", en: "Understands Concepts", desc: "能够识别 Prompt Injection 和 SID 等基础风险。" };
-  if (scaled <= 70) return { title: "分析单一风险", en: "Can Analyze Single Risks", desc: "能够分析 Agent 安全风险和单一攻击面。" };
-  if (scaled <= 85) return { title: "分析 AI 应用", en: "Can Analyze AI Applications", desc: "能够对 AI 应用进行基础 Threat Modeling。" };
-  return { title: "初级 AI 安全评审员", en: "Junior AI Security Reviewer", desc: "能够评审真实 LangChain/LangGraph/MCP 架构，识别主要攻击路径。" };
+  if (scaled <= 70) return { title: "分析单一风险", en: "Can Analyze Single Risks", desc: "能够分析 Agent 安全风险和常见攻击面，了解 Embedding 和 Misinformation 风险。" };
+  if (scaled <= 85) return { title: "分析 AI 应用", en: "Can Analyze AI Applications", desc: "能够对 AI 应用进行基础 Threat Modeling，识别资源消耗和供应链风险。" };
+  return { title: "初级 AI 安全评审员", en: "Junior AI Security Reviewer", desc: "能够评审真实 LangChain/LangGraph/MCP 架构，覆盖 OWASP LLM Top 10 全部维度。" };
 }

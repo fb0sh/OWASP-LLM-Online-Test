@@ -263,6 +263,80 @@ body {
 
 .rank-buttons button:disabled { opacity: 0.3; cursor: default; }
 
+/* ===== Question Matrix ===== */
+.question-matrix {
+  margin: 12px 0 20px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e0dcd3;
+}
+
+.matrix-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8a7f6e;
+  margin-bottom: 10px;
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 4px;
+}
+
+.matrix-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #e0dcd3;
+  background: #fafaf8;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #4a4a4a;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.1s;
+  padding: 0;
+}
+
+.matrix-cell:hover { border-color: #2c3e6b; background: #edf1f7; }
+
+.matrix-cell.current {
+  border-color: #2c3e6b;
+  border-width: 2px;
+  font-weight: 700;
+  color: #2c3e6b;
+}
+
+.matrix-cell.done-correct {
+  background: #eaf5ef;
+  border-color: #1b6b3a;
+  color: #1b6b3a;
+}
+
+.matrix-cell.done-wrong {
+  background: #f8eaea;
+  border-color: #a12b2b;
+  color: #a12b2b;
+}
+
+.matrix-cell.done-partial {
+  background: #fef7e0;
+  border-color: #b8860b;
+  color: #7a6200;
+}
+
+.matrix-cell.done-skipped {
+  background: #f4f2ed;
+  border-color: #d4d0c8;
+  color: #8a7f6e;
+}
+
 /* ===== Actions ===== */
 .question-actions {
   margin-top: 14px;

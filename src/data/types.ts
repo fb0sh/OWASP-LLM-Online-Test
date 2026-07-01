@@ -45,4 +45,5 @@ export type QuizAction =
   | { type: "SUBMIT"; key: string }
   | { type: "NEXT" }
   | { type: "JUMP_TO_SECTION"; idx: number }
+  | { type: "JUMP_TO_QUESTION"; sectionIdx: number; questionIdx: number }
   | { type: "RESTART" };
